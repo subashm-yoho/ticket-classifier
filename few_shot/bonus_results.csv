@@ -1,0 +1,11 @@
+ticket_id,true_category,true_priority,pred_category,pred_priority,correct,prompt_tokens
+1,Billing,High,Billing,High,True,366
+2,Technical,High,Technical,High,True,369
+3,Account,Low,Account,Low,True,354
+4,Shipping,Medium,Shipping,Medium,True,373
+5,Feature Request,Low,Feature Request,Low,True,363
+6,Account,High,Account,High,True,372
+7,Billing,High,Billing,High,True,372
+8,Billing,High,Billing,High,True,378
+9,Other,Low,Technical,High,False,358
+10,Feature Request,Low,Feature Request,Low,True,371
