@@ -32,8 +32,19 @@ def classify(system_prompt, ticket, retries=3):
     return ""
 
 
-def parse(raw):
-    """Return (category, priority). Strict JSON first, then lenient text matching."""
+def parse_strict(raw):
+    """Output must be exactly a JSON object with valid category + priority."""
+    try:
+        d = json.loads(raw)
+        cat, pri = str(d["category"]).strip(), str(d["priority"]).strip().capitalize()
+        if cat in CATEGORIES and pri in ("High", "Medium", "Low"):
+            return cat, pri
+    except Exception:
+        pass
+    return None
+
+
+def parse_lenient(raw):
     cleaned = re.sub(r"```(?:json)?", "", raw).strip()
     try:
         d = json.loads(cleaned)
@@ -43,45 +54,43 @@ def parse(raw):
     low = raw.lower()
     cat = next((c for c in CATEGORIES if c.lower() in low), "")
     m = re.search(r"priority\W{0,6}(high|medium|low)", low) or re.search(r"\b(high|medium|low)\b", low)
-    pri = m.group(1).capitalize() if m else ""
-    return cat, pri
+    return cat, (m.group(1).capitalize() if m else "")
 
 
-def norm(s):
-    return s.strip().lower()
-
-
+norm = lambda s: s.strip().lower()
 rows, summary = [], {}
+n = len(TICKETS)
+
 for v in VERSIONS:
     prompt = load_prompt(v)
-    both = cat_ok = pri_ok = 0
+    len_ok = strict_ok = fmt_ok = 0
     print(f"\n=== {v} ({LABELS[v]}) ===")
     for tid, text, t_cat, t_pri in TICKETS:
         raw = classify(prompt, text)
-        p_cat, p_pri = parse(raw)
-        c_ok, p_ok = norm(p_cat) == norm(t_cat), norm(p_pri) == norm(t_pri)
-        cat_ok += c_ok; pri_ok += p_ok; both += (c_ok and p_ok)
-        clean_json = bool(re.fullmatch(r'\{.*\}', raw.strip(), re.S))
+        p_cat, p_pri = parse_lenient(raw)
+        lenient = norm(p_cat) == norm(t_cat) and norm(p_pri) == norm(t_pri)
+        s = parse_strict(raw)
+        strict = bool(s) and norm(s[0]) == norm(t_cat) and norm(s[1]) == norm(t_pri)
+        len_ok += lenient; strict_ok += strict; fmt_ok += bool(s)
         print(f"#{tid}: pred=({p_cat}, {p_pri}) true=({t_cat}, {t_pri}) "
-              f"{'OK' if c_ok and p_ok else 'X'} | raw_len={len(raw)}")
-        rows.append([v, tid, t_cat, t_pri, p_cat, p_pri, c_ok, p_ok, clean_json,
-                     raw.replace("\n", " ")])
-        time.sleep(1)  # be gentle with free-tier rate limits
-    n = len(TICKETS)
-    summary[v] = (both, cat_ok, pri_ok, n)
-    print(f"{v}: {both}/{n} fully correct | category {cat_ok}/{n} | priority {pri_ok}/{n}")
+              f"lenient={'OK' if lenient else 'X'} strict={'OK' if strict else 'X'} len={len(raw)}")
+        rows.append([v, tid, t_cat, t_pri, p_cat, p_pri, lenient, strict, bool(s), raw.replace("\n", " ")])
+        time.sleep(1)
+    summary[v] = (len_ok, strict_ok, fmt_ok)
+    print(f"{v}: lenient {len_ok}/{n} | strict {strict_ok}/{n} | valid JSON {fmt_ok}/{n}")
 
 with open("results.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
     w.writerow(["version", "ticket_id", "true_category", "true_priority", "pred_category",
-                "pred_priority", "category_ok", "priority_ok", "clean_json", "raw_output"])
+                "pred_priority", "lenient_ok", "strict_ok", "valid_json", "raw_output"])
     w.writerows(rows)
 
-line = " | ".join(f"{v} ({LABELS[v]}): {s[0]}/{s[3]}" for v, s in summary.items())
+line = " | ".join(f"{v} ({LABELS[v]}): {s[0]}/{n}" for v, s in summary.items())
 with open("results.md", "w", encoding="utf-8") as f:
-    f.write(f"# Zero-shot accuracy (model: {MODEL})\n\n{line}\n\n")
-    f.write("| Version | Fully correct | Category | Priority |\n|---|---|---|---|\n")
+    f.write(f"# Zero-shot accuracy (model: {MODEL})\n\nLenient: {line}\n\n")
+    f.write("| Version | Lenient | Strict (pure JSON) | Valid JSON output |\n|---|---|---|---|\n")
     for v, s in summary.items():
-        f.write(f"| {v} ({LABELS[v]}) | {s[0]}/{s[3]} | {s[1]}/{s[3]} | {s[2]}/{s[3]} |\n")
-print("\n" + line)
+        f.write(f"| {v} ({LABELS[v]}) | {s[0]}/{n} | {s[1]}/{n} | {s[2]}/{n} |\n")
+print("\nLenient:", line)
+print("Strict :", " | ".join(f"{v}: {s[1]}/{n}" for v, s in summary.items()))
 print("Saved results.csv and results.md")

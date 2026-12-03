@@ -1,31 +1,31 @@
-version,ticket_id,true_category,true_priority,pred_category,pred_priority,category_ok,priority_ok,clean_json,raw_output
+version,ticket_id,true_category,true_priority,pred_category,pred_priority,lenient_ok,strict_ok,valid_json,raw_output
 v1,1,Billing,High,Billing,High,True,True,True,"{""category"": ""Billing"", ""priority"": ""High""}"
 v1,2,Technical,High,Technical,High,True,True,True,"{""category"": ""Technical"", ""priority"": ""High""}"
 v1,3,Account,Low,Account,Low,True,True,True,"{""category"": ""Account"", ""priority"": ""Low""}"
 v1,4,Shipping,Medium,Shipping,Medium,True,True,True,"{""category"": ""Shipping"", ""priority"": ""Medium""}"
 v1,5,Feature Request,Low,Feature Request,Low,True,True,True,"{""category"": ""Feature Request"", ""priority"": ""Low""}"
 v1,6,Account,High,Account,High,True,True,True,"{""category"": ""Account"", ""priority"": ""High""}"
-v1,7,Billing,Medium,Billing,Medium,True,True,True,"{""category"": ""Billing"", ""priority"": ""Medium""}"
-v1,8,Shipping,Medium,Shipping,Medium,True,True,True,"{""category"": ""Shipping"", ""priority"": ""Medium""}"
-v1,9,Technical,Medium,Technical,Medium,True,True,True,"{""category"": ""Technical"", ""priority"": ""Medium""}"
-v1,10,Other,Low,Other,Low,True,True,True,"{""category"": ""Other"", ""priority"": ""Low""}"
-v2,1,Billing,High,Billing,High,True,True,False,Category: Billing Priority: High
-v2,2,Technical,High,Technical,High,True,True,False,Category: Technical Priority: High
-v2,3,Account,Low,Account,Low,True,True,False,Category: Account Priority: Low
-v2,4,Shipping,Medium,Shipping,Medium,True,True,False,Category: Shipping Priority: Medium
-v2,5,Feature Request,Low,Feature Request,Low,True,True,False,Category: Feature Request Priority: Low
-v2,6,Account,High,Account,High,True,True,False,Category: Account Priority: High
-v2,7,Billing,Medium,Billing,Medium,True,True,False,Category: Billing Priority: Medium
-v2,8,Shipping,Medium,Shipping,Medium,True,True,False,Category: Shipping Priority: Medium
-v2,9,Technical,Medium,Technical,Medium,True,True,False,Category: Technical Priority: Medium
-v2,10,Other,Low,Other,Low,True,True,False,Category: Other Priority: Low
+v1,7,Billing,High,Billing,High,True,True,True,"{""category"": ""Billing"", ""priority"": ""High""}"
+v1,8,Billing,High,Billing,High,True,True,True,"{""category"": ""Billing"", ""priority"": ""High""}"
+v1,9,Other,Low,Technical,High,False,False,True,"{""category"": ""Technical"", ""priority"": ""High""}"
+v1,10,Feature Request,Low,Feature Request,Low,True,True,True,"{""category"": ""Feature Request"", ""priority"": ""Low""}"
+v2,1,Billing,High,Billing,High,True,False,False,Category: Billing Priority: High
+v2,2,Technical,High,Technical,High,True,False,False,Category: Technical Priority: High
+v2,3,Account,Low,Account,Low,True,False,False,Category: Account Priority: Low
+v2,4,Shipping,Medium,Shipping,Medium,True,False,False,Category: Shipping Priority: Medium
+v2,5,Feature Request,Low,Feature Request,Low,True,False,False,Category: Feature Request Priority: Low
+v2,6,Account,High,Account,High,True,False,False,Category: Account Priority: High
+v2,7,Billing,High,,,False,False,False,
+v2,8,Billing,High,Billing,High,True,False,False,Category: Billing Priority: High
+v2,9,Other,Low,Technical,High,False,False,False,Category: Technical Priority: High
+v2,10,Feature Request,Low,Feature Request,Low,True,False,False,Category: Feature Request Priority: Low
 v3,1,Billing,High,Billing,High,True,True,True,"{""category"": ""Billing"", ""priority"": ""High""}"
 v3,2,Technical,High,Technical,High,True,True,True,"{""category"": ""Technical"", ""priority"": ""High""}"
 v3,3,Account,Low,Account,Low,True,True,True,"{""category"": ""Account"", ""priority"": ""Low""}"
 v3,4,Shipping,Medium,Shipping,Medium,True,True,True,"{""category"": ""Shipping"", ""priority"": ""Medium""}"
 v3,5,Feature Request,Low,Feature Request,Low,True,True,True,"{""category"": ""Feature Request"", ""priority"": ""Low""}"
 v3,6,Account,High,Account,High,True,True,True,"{""category"": ""Account"", ""priority"": ""High""}"
-v3,7,Billing,Medium,Billing,Medium,True,True,True,"{""category"": ""Billing"", ""priority"": ""Medium""}"
-v3,8,Shipping,Medium,Shipping,Medium,True,True,True,"{""category"": ""Shipping"", ""priority"": ""Medium""}"
-v3,9,Technical,Medium,Technical,Medium,True,True,True,"{""category"": ""Technical"", ""priority"": ""Medium""}"
-v3,10,Other,Low,Other,Low,True,True,True,"{""category"": ""Other"", ""priority"": ""Low""}"
+v3,7,Billing,High,Billing,High,True,True,True,"{""category"": ""Billing"", ""priority"": ""High""}"
+v3,8,Billing,High,Billing,High,True,True,True,"{""category"": ""Billing"", ""priority"": ""High""}"
+v3,9,Other,Low,Technical,High,False,False,True,"{""category"": ""Technical"", ""priority"": ""High""}"
+v3,10,Feature Request,Low,Feature Request,Low,True,True,True,"{""category"": ""Feature Request"", ""priority"": ""Low""}"
