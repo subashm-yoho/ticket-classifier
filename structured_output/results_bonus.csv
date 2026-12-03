@@ -1,0 +1,11 @@
+group,item,correct,confidence,raw_output
+clear,1,True,0.95,"{   ""name"": ""Arun Kumar"",   ""skills"": [     ""Python"",     ""Django"",     ""PostgreSQL"",     ""REST APIs""   ],   ""years_experience"": 5,   ""confidence"": 0.95 }"
+clear,2,True,0.95,"{   ""name"": ""Divya Lakshmi"",   ""skills"": [     ""Excel"",     ""SQL"",     ""Power BI""   ],   ""years_experience"": 3,   ""confidence"": 0.95 }"
+clear,3,True,1.0,"{   ""name"": ""Mohammed Rafi"",   ""skills"": [     ""Docker"",     ""Kubernetes"",     ""Terraform"",     ""AWS""   ],   ""years_experience"": 7,   ""confidence"": 1.0 }"
+clear,4,True,1.0,"{   ""name"": ""Sneha Reddy"",   ""skills"": [     ""Python"",     ""C"",     ""basic machine learning""   ],   ""years_experience"": 0,   ""confidence"": 1.0 }"
+clear,5,True,0.95,"{""name"": ""Vikram Singh"", ""skills"": [""Java"", ""Spring Boot"", ""microservices""], ""years_experience"": 10, ""confidence"": 0.95}"
+ambiguous,1,False,0.95,"{   ""name"": ""Priya Nair"",   ""skills"": [     ""data engineering""   ],   ""years_experience"": 6,   ""confidence"": 0.95 }"
+ambiguous,2,True,0.95,"{   ""name"": ""Karan Mehta"",   ""skills"": [     ""backend development""   ],   ""years_experience"": 5,   ""confidence"": 0.95 }"
+ambiguous,3,False,,"{   ""name"": ""Meera Iyer"",   ""skills"": [     ""Python"",     ""Excel"",     ""SQL""   ],   ""years_experience"": null,   ""confidence"": 0.95 }"
+ambiguous,4,True,0.95,"{   ""name"": ""Rahul Das"",   ""skills"": [     ""network engineering"",     ""CCNA""   ],   ""years_experience"": 4,   ""confidence"": 0.95 }"
+ambiguous,5,True,0.95,"{   ""name"": ""Anjali"",   ""skills"": [     ""ML"",     ""PyTorch"",     ""TensorFlow""   ],   ""years_experience"": 1.5,   ""confidence"": 0.95 }"

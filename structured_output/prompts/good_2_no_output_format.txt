@@ -1,0 +1,5 @@
+Extract the name, the skills and the years of experience from this resume.
+Output format: a single JSON object, no markdown fences, no text before or after it:
+{"name": "<string>", "skills": ["<string>", "<string>"], "years_experience": <number>}
+
+Resume: <<RESUME>>

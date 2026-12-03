@@ -1,0 +1,3 @@
+Extract the name, the skills and the years of experience from this resume.
+
+Resume: <<RESUME>>

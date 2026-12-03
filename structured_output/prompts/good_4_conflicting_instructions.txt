@@ -1,0 +1,3 @@
+Return only valid JSON with keys name, skills (list of strings) and years_experience (number). Do not explain anything. No markdown, no text before or after the JSON.
+
+Resume: <<RESUME>>

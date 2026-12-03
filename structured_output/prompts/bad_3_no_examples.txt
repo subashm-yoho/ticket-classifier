@@ -1,0 +1,3 @@
+Return JSON with keys name, skills and years_experience for this resume. Return only the JSON.
+
+Resume: <<RESUME>>

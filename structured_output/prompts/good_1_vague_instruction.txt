@@ -1,0 +1,3 @@
+Extract exactly these fields from the resume: name (string), skills (list of strings, one skill per item), years_experience (number). Return only a JSON object with exactly these three keys, no markdown, no extra text.
+
+Resume: <<RESUME>>

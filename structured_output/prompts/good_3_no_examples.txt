@@ -1,0 +1,7 @@
+Return JSON with keys name, skills and years_experience for this resume. Return only the JSON, no markdown.
+years_experience must be a plain number (use 4.5 for 4 years and 6 months). skills must be a list of short strings.
+
+Example resume: Ritu Sharma is a QA engineer with 4 years of experience in Selenium and Jira, and about six months of API testing.
+Example output: {"name": "Ritu Sharma", "skills": ["Selenium", "Jira", "API testing"], "years_experience": 4.5}
+
+Resume: <<RESUME>>

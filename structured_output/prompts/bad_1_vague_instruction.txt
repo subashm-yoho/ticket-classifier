@@ -1,0 +1,3 @@
+Give me the key details from this resume as JSON.
+
+Resume: <<RESUME>>

@@ -1,0 +1,3 @@
+Return only valid JSON with keys name, skills and years_experience. Explain your reasoning step by step before the JSON. Do not write anything except the JSON.
+
+Resume: <<RESUME>>
